@@ -13142,19 +13142,19 @@ Preview: offline simulation pending — click Reconnect Now to apply live.</sour
         <translation>隧道外测试 (Runner #2)...</translation>
     </message>
     <message>
-        <source>Route Lookup &amp; 1-Click Override...</source>
+        <source>Route Lookup &amp;&amp; 1-Click Override...</source>
         <translation>路由查询与一键覆盖...</translation>
     </message>
     <message>
-        <source>Auto-Failover &amp; Group Health...</source>
+        <source>Auto-Failover &amp;&amp; Group Health...</source>
         <translation>自动故障转移与分组健康...</translation>
     </message>
     <message>
-        <source>Traffic Quotas &amp; Alerts...</source>
+        <source>Traffic Quotas &amp;&amp; Alerts...</source>
         <translation>流量配额与账单告警...</translation>
     </message>
     <message>
-        <source>Pre-Edit Snapshots &amp; Rollback...</source>
+        <source>Pre-Edit Snapshots &amp;&amp; Rollback...</source>
         <translation>编辑前快照与回滚...</translation>
     </message>
     <message>

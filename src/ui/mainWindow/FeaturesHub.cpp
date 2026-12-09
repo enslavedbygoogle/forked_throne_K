@@ -49,6 +49,7 @@
 #include "include/sys/AutoRun.hpp"
 #include "include/sys/windows/guihelper.h"
 #include "include/ui/LaymanTooltips.hpp"
+#include "include/ui/utils/ThemedIcon.hpp"
 #include "include/ui/mainwindow.h"
 
 namespace Ui::FeaturesHub {
@@ -815,7 +816,7 @@ namespace Ui::FeaturesHub {
         dlg.exec();
     }
 
-    void InstallFeaturesToolbarButton(::MainWindow *win, QWidget *toolbarHost,
+    void InstallFeaturesToolbarButton(::MainWindow *win, QWidget *toolbarHost, QHBoxLayout *topBarLayout,
                                       QWidget *btnProgram, QWidget *btnPrefs,
                                       QWidget *btnRouting, QWidget *btnTesting,
                                       QWidget *btnTools, QWidget *btnStartStop,
@@ -825,9 +826,13 @@ namespace Ui::FeaturesHub {
         auto *btnFeatures = new QToolButton(toolbarHost);
         btnFeatures->setObjectName(QStringLiteral("toolButton_features"));
         btnFeatures->setText(QObject::tr("Features"));
-        btnFeatures->setIcon(QIcon::fromTheme(QStringLiteral("applications-system")));
-        btnFeatures->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        btnFeatures->setIcon(ThemedIcon(QStringLiteral("settings"), 185));
+        btnFeatures->setIconSize(QSize(24, 24));
+        btnFeatures->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
         btnFeatures->setPopupMode(QToolButton::InstantPopup);
+        if (btnTools) {
+            btnFeatures->setStyleSheet(btnTools->styleSheet());
+        }
         Ui::LaymanTooltips::apply(btnFeatures, Ui::LaymanTooltips::Scenes, QObject::tr("Features"));
 
         auto *menu = new QMenu(btnFeatures);
@@ -841,19 +846,19 @@ namespace Ui::FeaturesHub {
         Ui::LaymanTooltips::apply(actOutOfTunnel, Ui::LaymanTooltips::OutOfTunnelTest);
         QObject::connect(actOutOfTunnel, &QAction::triggered, win, [win] { OpenOutOfTunnelTestDialog(win); });
 
-        auto *actLookup = menu->addAction(QObject::tr("Route Lookup & 1-Click Override..."));
+        auto *actLookup = menu->addAction(QObject::tr("Route Lookup && 1-Click Override..."));
         Ui::LaymanTooltips::apply(actLookup, Ui::LaymanTooltips::RouteLookup);
         QObject::connect(actLookup, &QAction::triggered, win, [win] { OpenRouteLookupDialog(win); });
 
-        auto *actFailover = menu->addAction(QObject::tr("Auto-Failover & Group Health..."));
+        auto *actFailover = menu->addAction(QObject::tr("Auto-Failover && Group Health..."));
         Ui::LaymanTooltips::apply(actFailover, Ui::LaymanTooltips::TestLatency);
         QObject::connect(actFailover, &QAction::triggered, win, [win] { OpenGroupHealthDialog(win); });
 
-        auto *actQuota = menu->addAction(QObject::tr("Traffic Quotas & Alerts..."));
+        auto *actQuota = menu->addAction(QObject::tr("Traffic Quotas && Alerts..."));
         Ui::LaymanTooltips::apply(actQuota, Ui::LaymanTooltips::UpdateSub);
         QObject::connect(actQuota, &QAction::triggered, win, [win] { OpenTrafficQuotaDialog(win); });
 
-        auto *actSnapshots = menu->addAction(QObject::tr("Pre-Edit Snapshots & Rollback..."));
+        auto *actSnapshots = menu->addAction(QObject::tr("Pre-Edit Snapshots && Rollback..."));
         Ui::LaymanTooltips::apply(actSnapshots, Ui::LaymanTooltips::Snapshots);
         QObject::connect(actSnapshots, &QAction::triggered, win, [win] { OpenSnapshotsDialog(win); });
 
@@ -866,7 +871,14 @@ namespace Ui::FeaturesHub {
         QObject::connect(actPriv, &QAction::triggered, win, [win] { OpenPrivilegeModeDialog(win); });
 
         btnFeatures->setMenu(menu);
-        if (auto *lay = toolbarHost->layout()) {
+        if (topBarLayout) {
+            const int toolsIdx = btnTools ? topBarLayout->indexOf(btnTools) : -1;
+            if (toolsIdx >= 0) {
+                topBarLayout->insertWidget(toolsIdx + 1, btnFeatures);
+            } else {
+                topBarLayout->addWidget(btnFeatures);
+            }
+        } else if (auto *lay = toolbarHost->layout()) {
             lay->addWidget(btnFeatures);
         }
 

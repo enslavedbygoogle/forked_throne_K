@@ -2,12 +2,13 @@
 
 #include <QString>
 
+class QHBoxLayout;
 class QToolButton;
 class QWidget;
 class MainWindow;
 
 namespace Ui::FeaturesHub {
-    void InstallFeaturesToolbarButton(::MainWindow *win, QWidget *toolbarHost,
+    void InstallFeaturesToolbarButton(::MainWindow *win, QWidget *toolbarHost, QHBoxLayout *topBarLayout,
                                       QWidget *btnProgram, QWidget *btnPrefs,
                                       QWidget *btnRouting, QWidget *btnTesting,
                                       QWidget *btnTools, QWidget *btnStartStop,

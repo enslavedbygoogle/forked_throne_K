@@ -6,7 +6,15 @@
 
 **Cross-platform Qt desktop proxy client, powered by [sing-box](https://github.com/SagerNet/sing-box) and Xray-core**
 
-This customized fork extends upstream Throne `1.4.6` (Qt `6.8.3` / Go `1.27.4` / `sing-box v1.15.0-alpha.17`) with a unified **Features** toolbar menu and 9 integrated capabilities:
+This customized fork extends upstream Throne `1.4.6` (Qt `6.8.3` / Go `1.27.4` / `sing-box v1.15.0-alpha.17`) with a unified **Features** toolbar menu and 9 integrated capabilities.
+
+[![License](https://img.shields.io/github/license/throneproj/Throne?style=flat-square&color=6E7781)](LICENSE)
+
+</div>
+
+<p align="center">
+  <img src="docs/screenshots/main_window.png" alt="Throne Customized Edition — Main Window with Features Menu" />
+</p>
 
 ## Added Features
 
@@ -29,20 +37,7 @@ This customized fork extends upstream Throne `1.4.6` (Qt `6.8.3` / Go `1.27.4` /
 9. **Quick-Switch Scenes & Startup Privilege Mode:**
    - Saved **Scenes** (profile + route + TUN/System Proxy state) with global hotkeys, plus a 3-mode Windows startup privilege setting (`Auto` / `Always Run as Admin` / `Never Auto-Elevate`) with Task Scheduler + same-SID `InstanceServer` hardening.
 
-[![Release](https://img.shields.io/github/v/release/throneproj/Throne?style=flat-square&label=release&color=2F80ED)](https://github.com/throneproj/Throne/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/throneproj/Throne/total?style=flat-square&logo=github&label=downloads)](https://github.com/throneproj/Throne/releases)
-[![Stars](https://img.shields.io/github/stars/throneproj/Throne?style=flat-square&logo=github&label=stars)](https://github.com/throneproj/Throne/stargazers)
-[![License](https://img.shields.io/github/license/throneproj/Throne?style=flat-square&color=6E7781)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@ThroneProj-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ThroneProj)
-[![Sponsor](https://img.shields.io/badge/Sponsor-Throne-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](#supporting-throne)
-
-</div>
-
 Throne manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a system proxy or in Tun mode. It also runs headless, as a service or in a container, controlled with [thronectl](https://github.com/throneproj/Throne-api): see [Headless Throne](https://throneproj.github.io/headless/).
-
-<p align="center">
-  <img width="1002" height="788" alt="image" src="https://github.com/user-attachments/assets/60205ed1-94d4-421d-a4f7-c1abe4b03d91" />
-</p>
 
 ## Installation
 

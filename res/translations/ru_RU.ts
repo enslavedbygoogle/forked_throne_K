@@ -13222,19 +13222,19 @@ Preview: offline simulation pending — click Reconnect Now to apply live.</sour
         <translation>Тест вне туннеля (Runner #2)...</translation>
     </message>
     <message>
-        <source>Route Lookup &amp; 1-Click Override...</source>
+        <source>Route Lookup &amp;&amp; 1-Click Override...</source>
         <translation>Поиск маршрута и 1-клик...</translation>
     </message>
     <message>
-        <source>Auto-Failover &amp; Group Health...</source>
+        <source>Auto-Failover &amp;&amp; Group Health...</source>
         <translation>Авто-переключение и здоровье...</translation>
     </message>
     <message>
-        <source>Traffic Quotas &amp; Alerts...</source>
+        <source>Traffic Quotas &amp;&amp; Alerts...</source>
         <translation>Квоты трафика и оповещения...</translation>
     </message>
     <message>
-        <source>Pre-Edit Snapshots &amp; Rollback...</source>
+        <source>Pre-Edit Snapshots &amp;&amp; Rollback...</source>
         <translation>Снимки и откат...</translation>
     </message>
     <message>

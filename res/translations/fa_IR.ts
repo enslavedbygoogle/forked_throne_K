@@ -12783,19 +12783,19 @@ Preview: offline simulation pending — click Reconnect Now to apply live.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Route Lookup &amp; 1-Click Override...</source>
+        <source>Route Lookup &amp;&amp; 1-Click Override...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Auto-Failover &amp; Group Health...</source>
+        <source>Auto-Failover &amp;&amp; Group Health...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Traffic Quotas &amp; Alerts...</source>
+        <source>Traffic Quotas &amp;&amp; Alerts...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Pre-Edit Snapshots &amp; Rollback...</source>
+        <source>Pre-Edit Snapshots &amp;&amp; Rollback...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -58,10 +58,13 @@ bool MainWindow::usesTightLabels() const {
 }
 
 void MainWindow::applyTopBarMetrics() {
-    const QList<QToolButton*> menuButtons = {
+    QList<QToolButton*> menuButtons = {
         ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing,
         ui->toolButton_routing, ui->toolButton_tools,
     };
+    if (auto *btnFeatures = findChild<QToolButton *>(QStringLiteral("toolButton_features"))) {
+        menuButtons.append(btnFeatures);
+    }
     // Drop the previous run's floor: a stale minimum gets baked into minimumSizeHint() below.
     for (auto* b : menuButtons) b->setMinimumWidth(0);
 

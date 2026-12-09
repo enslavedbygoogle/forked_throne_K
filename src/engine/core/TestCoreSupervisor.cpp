@@ -110,7 +110,7 @@ namespace Engine {
         if (!runner1Client || !runner1Client->IsConnected()) return;
         runOnNewThread([this, runner1Client] {
             bool ok = false;
-            const auto resp = runner1Client->GetPhysicalEgress(&ok, 400);
+            const auto resp = runner1Client->GetPhysicalEgress(&ok, 2500);
             if (!ok) return;
             EgressHint hint;
             hint.physicalInterface = QString::fromStdString(resp.interface_name.value());

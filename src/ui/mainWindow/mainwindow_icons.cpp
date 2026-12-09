@@ -1,5 +1,7 @@
 #include "include/ui/mainwindow.h"
 
+#include <QToolButton>
+
 #include "include/ui/utils/ThemedIcon.hpp"
 
 void MainWindow::setupThemedIcons() {
@@ -8,4 +10,7 @@ void MainWindow::setupThemedIcons() {
     ui->toolButton_testing->setIcon(ThemedIcon(QStringLiteral("folders"), 35));
     ui->toolButton_routing->setIcon(ThemedIcon(QStringLiteral("route"), 140));
     ui->toolButton_tools->setIcon(ThemedIcon(QStringLiteral("wrench"), 350));
+    if (auto *btnFeatures = findChild<QToolButton *>(QStringLiteral("toolButton_features"))) {
+        btnFeatures->setIcon(ThemedIcon(QStringLiteral("settings"), 185));
+    }
 }

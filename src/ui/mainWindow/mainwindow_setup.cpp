@@ -338,7 +338,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->toolButton_testing->setMenu(ui->menuTesting);
     ui->toolButton_tools->setMenu(ui->menuTools);
     Ui::FeaturesHub::InstallFeaturesToolbarButton(
-        this, ui->toolButton_tools->parentWidget(),
+        this, ui->toolButton_tools->parentWidget(), ui->horizontalLayout_2,
         ui->toolButton_program, ui->toolButton_preferences,
         ui->toolButton_routing, ui->toolButton_testing,
         ui->toolButton_tools, ui->toolButton_startstop,
